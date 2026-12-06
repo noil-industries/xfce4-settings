@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Keyboard (GTK 4)
+Comment=Adjust typing and cursor behavior
+Exec=noil-keyboard-gtk4
+Icon=org.xfce.settings.keyboard
+Type=Application
+Categories=GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;
+OnlyShowIn=XFCE;
+NoDisplay=true

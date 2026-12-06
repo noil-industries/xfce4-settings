@@ -1,0 +1,31 @@
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");
+@import url("resource:///org/gtk/libgtk/theme/NoilGlass/dark.css");
+@import url("../common.css");
+
+
+entry { min-height: 30px; padding: 2px 9px; }
+calendar { background: #252135; color: #faf8ff; border: 1px solid @glass_edge; border-radius: 12px; }
+calendar .day-number:selected { background: #704599; color: white; border-radius: 6px; }
+:not(windowcontrols) > button:focus-visible, entry:focus-within { outline: 2px solid @glass_focus; outline-offset: -3px; }
+
+window.noil-preferences {
+  background: linear-gradient(133deg,rgba(78,52,112,.96),rgba(37,26,59,.94) 48%,rgba(72,48,101,.94));
+  color: @theme_fg_color; border-radius: 18px;
+}
+.keyboard-sidebar {
+  padding: 16px 10px; background: rgba(91,68,122,.35);
+  border-right: 1px solid rgba(196,167,226,.35);
+}
+.keyboard-selected, .noil-preferences .keyboard-sidebar button { padding: 9px 14px; min-width: 108px; border-radius: 10px; }
+.keyboard-selected { font-weight: bold; background: linear-gradient(125deg,#8657ba,#694493); }
+.noil-preferences .keyboard-sidebar button { background: transparent; border: 0; box-shadow: none; }
+.noil-preferences .keyboard-sidebar button:hover { background: #514063; }
+.keyboard-content { padding: 20px 24px; }
+.keyboard-content .title-2 { font-size: 1.32em; font-weight: bold; }
+.keyboard-group {
+  padding: 15px 18px; border-radius: 15px; border: 1px solid rgba(191,164,222,.43);
+  background: linear-gradient(125deg,rgba(125,98,153,.36),rgba(73,56,98,.48));
+  box-shadow: inset 0 1px rgba(243,225,255,.15);
+}
+.keyboard-group .heading { font-weight: bold; }
+.keyboard-detail { color: #e5daef; }

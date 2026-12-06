@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=NoilGlass
+Comment=NOIL violet desktop icons
+Inherits=Adwaita,hicolor
+Directories=scalable
+
+[scalable]
+Size=64
+Type=Scalable
+MinSize=12
+MaxSize=512

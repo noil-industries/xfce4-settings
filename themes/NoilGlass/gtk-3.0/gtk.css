@@ -1,0 +1,98 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@import url("resource:///org/gtk/libgtk/theme/NoilGlass/dark.css");
+@import url("../common.css");
+
+
+window.thunar {
+  background-color: rgba(24,19,41,.86);
+  background-image: linear-gradient(128deg,rgba(150,128,203,.13),transparent 34%,rgba(118,83,158,.09));
+}
+.thunar notebook, .thunar stack, .thunar scrolledwindow, .thunar .standard-view,
+.thunar .view, .thunar notebook > header { background-color: transparent; }
+.thunar toolbar {
+  padding: 6px 12px;
+  background-image: linear-gradient(115deg,rgba(53,43,77,.94),rgba(112,87,146,.74) 36%,rgba(55,44,79,.90) 59%,rgba(69,48,92,.82));
+}
+.thunar toolbar button:not(.titlebutton), .xfce4-panel button:not(.titlebutton) { background: transparent; border: 0; box-shadow: none; }
+.thunar toolbar button:not(.titlebutton) { padding: 4px 9px; }
+.thunar toolbar button:not(.titlebutton):hover, .xfce4-panel button:not(.titlebutton):hover { background: rgba(171,139,224,.28); }
+.thunar toolbar entry { background: rgba(45,36,65,.91); min-height: 29px; padding: 3px 12px; }
+.thunar .sidebar { background: linear-gradient(155deg,rgba(79,66,109,.5),rgba(34,28,50,.5) 50%,rgba(64,49,86,.6)); }
+.thunar .sidebar treeview { -GtkTreeView-vertical-separator: 10; padding: 1px 2px; }
+.thunar .sidebar treeview:selected, .thunar .view:selected, .thunar .cell:selected {
+  color: white; background-color: #58387e;
+  background-image: linear-gradient(145deg,rgba(190,157,244,.27),transparent 65%);
+  border-radius: 10px; box-shadow: inset 0 0 0 1px #af8ed3;
+}
+.thunar paned.horizontal > separator { padding: 0; margin: 0; min-width: 1px; background: #625375; }
+.thunar statusbar { background: rgba(44,35,63,.88); border-top: 1px solid #615275; padding: 4px 12px; }
+
+#noil-status { background: transparent; }
+#status-strip, .xfce4-panel.background {
+  color: @theme_fg_color;
+  background-color: rgba(32,25,52,.85);
+  background-image: linear-gradient(174deg,rgba(197,172,245,.27),rgba(151,128,200,.10) 30%,transparent 53%,rgba(129,98,166,.19));
+  border: 1px solid rgba(217,194,248,.66); border-radius: 19px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.28), inset 0 -2px 4px rgba(155,127,197,.24);
+}
+#status-strip { margin: 0; padding: 0 12px; border-width: 0 0 1px; border-radius: 0 0 12px 12px; }
+#status-strip button { min-width: 40px; min-height: 28px; padding: 0 3px; margin: 1px 0;
+  color: #fffcff; background: transparent; border: 1px solid transparent; box-shadow: none; border-radius: 14px; }
+#status-strip button:hover, #status-strip button:focus { background: #4c405e; }
+#status-strip button.unread { border-bottom: 3px solid #dbb8ff; }
+#status-strip separator { margin: 7px 0; background: #9688aa; }
+#status-strip label { font-weight: 600; }
+.xfce4-panel.background { padding: 3px 10px; border-radius: 16px; }
+.xfce4-panel button:not(.titlebutton) { padding: 5px; border-radius: 13px; }
+
+dialog.noil-status-dialog, messagedialog.noil-status-dialog {
+  color: #faf7ff; background-color: rgba(31,25,48,.87);
+  background-image: linear-gradient(135deg,rgba(175,151,210,.23),rgba(61,54,86,.04) 38%,rgba(98,76,129,.17));
+}
+.noil-status-dialog button:not(.titlebutton) { min-height: 30px; padding: 2px 12px; }
+#calendar-card { padding: 12px; border-radius: 16px; border: 1px solid #827494;
+  background: linear-gradient(145deg,rgba(95,79,119,.62),rgba(37,32,55,.94) 42%,rgba(47,38,68,.9));
+  box-shadow: inset 0 1px rgba(246,231,255,.32); }
+.month-title { font-size: 1.2em; font-weight: bold; }
+#calendar-card calendar {
+  background: #252135; color: #faf8ff; border-radius: 11px; border: 1px solid #72657f;
+  -GtkCalendar-inner-border: 8; -GtkCalendar-vertical-separation: 7;
+}
+#calendar-card calendar.day-name { color: #e2d5f5; padding: 5px 2px; font-weight: bold; }
+#calendar-card calendar.day-number { padding: 6px 3px; }
+#calendar-card calendar:indeterminate { color: #b6acc9; }
+#calendar-card calendar:selected {
+  color: #ffffff; background: linear-gradient(155deg,#765098,#57377d);
+  border-radius: 7px; box-shadow: inset 0 0 0 1px #d7b8f1;
+}
+#calendar-card calendar:focus { outline: 2px solid #b8f3ff; outline-offset: -2px; }
+
+notebook.noil-keyboard, .noil-keyboard > stack, .noil-keyboard viewport {
+  background: linear-gradient(125deg,#382d4b,#272136 46%,#352b44);
+  border: 0; box-shadow: none;
+}
+.noil-keyboard > header { border-radius: 15px; margin: 2px 5px 5px; }
+.noil-keyboard frame > border { border: 0; }
+.noil-keyboard frame > label { color: #ede2fb; }
+.noil-keyboard scale { padding: 8px 10px; }
+dialog.noil-help {
+  background: linear-gradient(138deg,rgba(85,66,105,.96),rgba(39,32,55,.96) 48%,rgba(55,41,72,.96));
+  border: 0; border-radius: 18px;
+}
+.noil-help .help-heading { font-size: 1.2em; font-weight: bold; color: #fff; }
+.noil-help .dialog-action-area { padding: 0; margin-top: 4px; }
+.noil-help button:not(.titlebutton) { border: 0; min-height: 30px; padding: 2px 14px; }
+.noil-help button:not(.titlebutton).suggested-action { color: white; background: linear-gradient(145deg,#74588e,#583f72); }
+dialog.noil-keyboard-window {
+  border-radius: 19px;
+  background: linear-gradient(125deg,rgba(87,57,125,.94),rgba(41,29,66,.95) 42%,rgba(75,46,101,.94));
+}
+.noil-keyboard-window .noil-keyboard { margin: 4px 12px; background: transparent; }
+.noil-keyboard > header { background: transparent; padding: 0; margin: 0; }
+.noil-keyboard > header tab { border-radius: 10px 10px 0 0; }
+.noil-keyboard-window .noil-keyboard > stack {
+  background: linear-gradient(135deg,rgba(165,128,210,.22),rgba(42,32,66,.64));
+  border: 1px solid rgba(182,154,213,.52); border-radius: 12px;
+}
+.noil-keyboard-window .noil-keyboard viewport { background: transparent; }
+.noil-keyboard-window .dialog-action-area { padding: 4px 14px 9px; }

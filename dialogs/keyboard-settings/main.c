@@ -30,9 +30,11 @@
 
 
 
+static gchar *opt_page = NULL;
 static gint opt_socket_id = 0;
 static gboolean opt_version = FALSE;
 static GOptionEntry entries[] = {
+  { "page", 0, 0, G_OPTION_ARG_STRING, &opt_page, N_ ("Open behavior, shortcuts, or layout"), N_ ("PAGE") },
   { "socket-id", 's', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_INT, &opt_socket_id, N_ ("Settings manager socket"), N_ ("SOCKET ID") },
   { "version", 'v', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, &opt_version, N_ ("Version information"), NULL },
   { NULL }
@@ -117,6 +119,23 @@ main (int argc,
       g_error (_("Could not create the settings dialog."));
       xfconf_shutdown ();
       return EXIT_FAILURE;
+    }
+
+  if (opt_page != NULL)
+    {
+      GtkNotebook *book = GTK_NOTEBOOK (gtk_builder_get_object (GTK_BUILDER (settings), "plug-child"));
+      gint page = 0;
+      if (g_str_equal (opt_page, "shortcuts"))
+        page = 1;
+      else if (g_str_equal (opt_page, "layout"))
+        page = 2;
+      else if (!g_str_equal (opt_page, "behavior"))
+        {
+          g_printerr ("Unknown keyboard settings page: %s\n", opt_page);
+          return EXIT_FAILURE;
+        }
+      gtk_notebook_set_current_page (book, page);
+      g_free (opt_page);
     }
 
   DBG ("opt_socket_id = %i", opt_socket_id);

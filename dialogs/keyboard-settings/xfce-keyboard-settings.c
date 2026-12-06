@@ -579,8 +579,19 @@ xfce_keyboard_settings_new (void)
 GtkWidget *
 xfce_keyboard_settings_create_dialog (XfceKeyboardSettings *settings)
 {
+  GtkWidget *dialog;
+  GdkScreen *screen;
+  GdkVisual *visual;
+
   g_return_val_if_fail (XFCE_IS_KEYBOARD_SETTINGS (settings), NULL);
-  return GTK_WIDGET (gtk_builder_get_object (GTK_BUILDER (settings), "keyboard-settings-dialog"));
+  dialog = GTK_WIDGET (gtk_builder_get_object (GTK_BUILDER (settings), "keyboard-settings-dialog"));
+  screen = gtk_widget_get_screen (dialog);
+  visual = gdk_screen_get_rgba_visual (screen);
+  if (visual != NULL && gdk_screen_is_composited (screen))
+    gtk_widget_set_visual (dialog, visual);
+  gtk_style_context_add_class (gtk_widget_get_style_context (dialog), "noil-keyboard-window");
+
+  return dialog;
 }
 
 

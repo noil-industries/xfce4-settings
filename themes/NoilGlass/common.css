@@ -1,0 +1,42 @@
+/* Shared palette and interaction states for GTK applications on the desktop. */
+@define-color theme_bg_color #271d40;
+@define-color theme_base_color #1b1630;
+@define-color theme_fg_color #faf7ff;
+@define-color theme_text_color #faf7ff;
+@define-color theme_selected_bg_color #744ca5;
+@define-color theme_selected_fg_color #ffffff;
+@define-color glass_edge #a391bd;
+@define-color glass_focus #64eaff;
+
+window.background, dialog.background { color: @theme_fg_color; background-color: @theme_bg_color; }
+.view, treeview, textview text { color: @theme_text_color; background-color: @theme_base_color; }
+toolbar, .toolbar {
+  color: @theme_fg_color;
+  background-image: linear-gradient(116deg, #35224e, #574276 26%, #312447 53%, #47315f);
+  box-shadow: inset 0 1px rgba(235,226,255,.36), inset 0 -1px rgba(164,150,208,.30);
+}
+:not(windowcontrols) > button:not(.titlebutton) {
+  color: @theme_fg_color;
+  border: 1px solid #8b7aa7;
+  border-radius: 10px;
+  background-color: #39304d;
+  background-image: linear-gradient(165deg, rgba(222,208,255,.22), rgba(139,118,179,.08) 45%, rgba(32,24,53,.26));
+  box-shadow: inset 0 1px rgba(255,255,255,.18);
+}
+:not(windowcontrols) > button:not(.titlebutton):hover { background-color: #52426c; border-color: #cdbdeb; }
+:not(windowcontrols) > button:not(.titlebutton):active, :not(windowcontrols) > button:not(.titlebutton):checked { background-color: #603e83; border-color: #dcc4fb; }
+:not(windowcontrols) > button:not(.titlebutton):disabled { color: #b6aec7; border-color: #61566f; background-color: #312c40; box-shadow: none; }
+entry, spinbutton {
+  color: @theme_text_color; background-color: #252237; border: 1px solid @glass_edge; border-radius: 10px;
+}
+menu, popover, popover > contents {
+  color: @theme_fg_color; background-color: #2b253d; border: 1px solid @glass_edge;
+}
+menuitem:hover, row:selected, .view:selected, selection {
+  color: @theme_selected_fg_color; background-color: @theme_selected_bg_color;
+}
+:not(windowcontrols) > button:not(.titlebutton):focus, entry:focus, scale:focus, switch:focus, calendar:focus, .view:focus, row:focus {
+  outline: 2px solid @glass_focus; outline-offset: -3px;
+}
+scale highlight, progressbar progress { background: #bc98f3; }
+tooltip, tooltip label { color: #ffffff; background-color: #292339; }

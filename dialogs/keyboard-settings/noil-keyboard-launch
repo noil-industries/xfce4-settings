@@ -1,0 +1,5 @@
+#!/bin/sh
+case "$#:$1:$2" in
+	0::|1:--page=behavior:|2:--page:behavior) exec /usr/bin/noil-keyboard-gtk4 ;;
+esac
+exec /usr/libexec/noil/xfce4-keyboard-settings "$@"
